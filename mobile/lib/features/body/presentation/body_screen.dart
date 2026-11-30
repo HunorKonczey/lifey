@@ -8,12 +8,15 @@ import '../../../shared/widgets/ds/lifey_segmented.dart';
 import '../../measurements/presentation/body_measurements_tab.dart';
 import '../../progress_photos/presentation/add_progress_photo.dart';
 import '../../progress_photos/presentation/progress_photos_tab.dart';
+import '../../vitals/presentation/vitals_tab.dart';
 
-enum BodyTab { measurements, photos }
+enum BodyTab { measurements, photos, vitals }
 
 /// Body (docs/80): how the body changes besides weight — measurements and a
-/// photo timeline, on two tabs under one header. Reached from the Weight
-/// screen. Each tab brings its own floating action.
+/// photo timeline, on tabs under one header, plus the resting heart rate and
+/// HRV trends while vitals are imported (docs/integrations/89 G3.4). Reached
+/// from the Weight screen. The measurement and photo tabs bring their own
+/// floating action; the vitals tab is read-only.
 class BodyScreen extends ConsumerStatefulWidget {
   const BodyScreen({super.key, this.initialTab = BodyTab.measurements});
 
@@ -29,10 +32,13 @@ class _BodyScreenState extends ConsumerState<BodyScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final showVitals = ref.watch(vitalsTabVisibleProvider);
+    // The vitals tab can disappear under the user (import turned off, no data left): fall back to the first tab.
+    final tab = _tab == BodyTab.vitals && !showVitals ? BodyTab.measurements : _tab;
 
     return Scaffold(
       appBar: LifeySubpageHeader(title: l10n.bodyTitle),
-      floatingActionButton: switch (_tab) {
+      floatingActionButton: switch (tab) {
         BodyTab.measurements => FloatingActionButton.extended(
             onPressed: () => BodyMeasurementsTab.logMeasurement(context, ref),
             icon: const Icon(Icons.add),
@@ -43,6 +49,7 @@ class _BodyScreenState extends ConsumerState<BodyScreen> {
             icon: const Icon(Icons.add_a_photo_outlined),
             label: Text(l10n.photosAddButton),
           ),
+        BodyTab.vitals => null,
       },
       body: Column(
         children: [
@@ -52,15 +59,17 @@ class _BodyScreenState extends ConsumerState<BodyScreen> {
               segments: [
                 (BodyTab.measurements, l10n.bodyTabMeasurements),
                 (BodyTab.photos, l10n.bodyTabPhotos),
+                if (showVitals) (BodyTab.vitals, l10n.bodyTabVitals),
               ],
-              selected: _tab,
+              selected: tab,
               onChanged: (tab) => setState(() => _tab = tab),
             ),
           ),
           Expanded(
-            child: switch (_tab) {
+            child: switch (tab) {
               BodyTab.measurements => const BodyMeasurementsTab(),
               BodyTab.photos => const ProgressPhotosTab(),
+              BodyTab.vitals => const VitalsTab(),
             },
           ),
         ],

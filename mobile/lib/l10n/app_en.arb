@@ -7114,6 +7114,55 @@
   "@bodyTabPhotos": {
     "description": "Label of the Photos tab on the Body screen"
   },
+  "bodyTabVitals": "Vitals",
+  "@bodyTabVitals": {
+    "description": "Label of the Vitals tab on the Body screen: resting heart rate and HRV trends imported from the health store (docs/integrations/89 G3.4). Shown only while the vitals import is on or vitals exist"
+  },
+  "vitalsRestingHrTitle": "Resting heart rate",
+  "@vitalsRestingHrTitle": {
+    "description": "Title of the resting heart rate trend card on the Body screen's Vitals tab"
+  },
+  "vitalsHrvTitle": "HRV ({method})",
+  "@vitalsHrvTitle": {
+    "description": "Title of a heart rate variability trend card on the Vitals tab. There is one card per measuring method, which is the placeholder: SDNN or RMSSD (not translated, they are standard abbreviations)",
+    "placeholders": {"method": {"type": "String"}}
+  },
+  "vitalsLatestSubline": "Latest · {date}",
+  "@vitalsLatestSubline": {
+    "description": "Line under the big number on a vitals trend card: the day of the value shown, e.g. 'Latest · Nov 29'",
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "vitalsAverageSubline": "{days}-day average: {value}",
+  "@vitalsAverageSubline": {
+    "description": "Line on a vitals trend card with the average over the window, e.g. '30-day average: 53 bpm'",
+    "placeholders": {"days": {"type": "int"}, "value": {"type": "String"}}
+  },
+  "vitalsNotEnoughForTrend": "A trend needs at least two days",
+  "@vitalsNotEnoughForTrend": {
+    "description": "Shown on a vitals trend card instead of the chart while the window has only one day of that value"
+  },
+  "vitalsMethodsApartNote": "SDNN and RMSSD measure HRV differently, so each has its own chart.",
+  "@vitalsMethodsApartNote": {
+    "description": "Note under the HRV cards when both an SDNN and an RMSSD card are shown, explaining why they are not one chart (docs/integrations/89 D-G8)"
+  },
+  "vitalsEmptyTitle": "No resting heart rate or HRV yet",
+  "@vitalsEmptyTitle": {
+    "description": "Empty state title of the Vitals tab: the import is on but no value has arrived yet"
+  },
+  "vitalsEmptyMessage": "Daily values from apps like Garmin Connect show up here once they reach your phone's health data.",
+  "@vitalsEmptyMessage": {
+    "description": "Empty state message of the Vitals tab"
+  },
+  "vitalsBpmValue": "{value} bpm",
+  "@vitalsBpmValue": {
+    "description": "A resting heart rate with its unit, in the chart tooltip, e.g. '52 bpm'",
+    "placeholders": {"value": {"type": "String"}}
+  },
+  "vitalsMsValue": "{value} ms",
+  "@vitalsMsValue": {
+    "description": "An HRV value with its unit (milliseconds), in the chart tooltip and averages, e.g. '48 ms'",
+    "placeholders": {"value": {"type": "String"}}
+  },
   "photosEmptyTitle": "No progress photos yet",
   "@photosEmptyTitle": {
     "description": "Empty-state title of the progress photos timeline"

@@ -15,6 +15,7 @@ import 'package:lifey/features/progress_photos/presentation/photo_compare_screen
 import 'package:lifey/features/progress_photos/presentation/progress_photo_viewer_screen.dart';
 import 'package:lifey/features/progress_photos/presentation/progress_photos_tab.dart';
 import 'package:lifey/features/progress_photos/presentation/widgets/photo_details_sheet.dart';
+import 'package:lifey/features/vitals/presentation/vitals_tab.dart';
 import 'package:lifey/l10n/app_localizations.dart';
 import 'package:lifey/l10n/localization_delegates.dart';
 
@@ -88,6 +89,8 @@ Future<_FakePhotos> _pump(
     bodyMeasurementControllerProvider.overrideWith(_NoMeasurements.new),
     progressPhotoThumbnailProvider.overrideWith((ref, id) async => _png),
     progressPhotoImageProvider.overrideWith((ref, id) async => _png),
+    // No vitals import here: the Body screen keeps its two tabs (docs/integrations/89 G3.4).
+    vitalsTabVisibleProvider.overrideWithValue(false),
   ];
   final theme = AppTheme.dark;
   if (router != null) {
