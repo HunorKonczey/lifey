@@ -1,6 +1,7 @@
 import 'dart:developer' as developer;
 import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart' show protected;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health/health.dart';
 
@@ -89,27 +90,50 @@ class HealthService {
   /// yesterday can throw `SecurityException: Caller requires
   /// android.permission.health.READ_STEPS` today even though our own
   /// [HealthPreferences] flag still says "enabled". On that specific error we
-  /// re-request authorization once and retry [body] once before falling back,
-  /// so the user doesn't have to manually toggle Health off/on to recover.
+  /// re-request authorization and retry [body] once before falling back, so
+  /// the user doesn't have to manually toggle Health off/on to recover.
+  ///
+  /// That re-request opens the Health Connect permission screen, so it runs
+  /// **at most once per app run** (LIF-227). A user who denied everything
+  /// would otherwise get the screen again on every resume: closing it resumes
+  /// the app, the resume reads steps, the read fails, the screen comes back.
+  /// Reads that fail while the one request is open wait for it and retry;
+  /// after it, a permission error only falls back. The settings rows show the
+  /// "permission needed" state from then on, and the user's own taps there
+  /// still ask ([requestPermissions] is not limited).
   Future<T> _guarded<T>(T fallback, Future<T> Function() body) async {
     try {
       return await body();
     } catch (error) {
-      if (Platform.isAndroid && _looksLikeRevokedPermission(error)) {
-        try {
-          developer.log(
-            'Health read failed with a permission error; re-requesting '
-            'authorization and retrying once.',
-            name: 'HealthService',
-            error: error,
-          );
-          await _health.requestAuthorization(healthDataTypes, permissions: healthDataAccess);
-          return await body();
-        } catch (_) {
-          return fallback;
-        }
+      if (!usesHealthConnect || !_looksLikeRevokedPermission(error) || _automaticReRequestDone) return fallback;
+      try {
+        await (_automaticReRequest ??= _reRequestAuthorization(error));
+        return await body();
+      } catch (_) {
+        return fallback;
       }
-      return fallback;
+    }
+  }
+
+  /// Health Connect, where permissions can be revoked behind the app's back.
+  /// Overridable so tests can exercise the Android path on any host.
+  @protected
+  bool get usesHealthConnect => Platform.isAndroid;
+
+  /// The one automatic re-request of this app run, while it is open.
+  Future<void>? _automaticReRequest;
+  bool _automaticReRequestDone = false;
+
+  Future<void> _reRequestAuthorization(Object error) async {
+    developer.log(
+      'Health read failed with a permission error; re-requesting authorization once for this app run.',
+      name: 'HealthService',
+      error: error,
+    );
+    try {
+      await _health.requestAuthorization(healthDataTypes, permissions: healthDataAccess);
+    } finally {
+      _automaticReRequestDone = true;
     }
   }
 
