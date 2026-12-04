@@ -12,7 +12,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.3.2
-  go_router: ^18.1.4
+  go_router: ^18.1.5
   dio: ^5.5.0
   intl: ^0.20.2
   flutter_secure_storage: ^11.2.0
@@ -40,7 +40,7 @@ dependencies:
   # HKObserverQuery machinery in Prompt 1.6.
   flutter_local_notifications: ^23.0.4
   google_sign_in: ^7.2.0
-  flutter_svg: ^2.3.0
+  flutter_svg: ^2.5.1
   # Profile picture upload (Settings) — camera + gallery pick, see
   # lib/features/settings/data/avatar_repository.dart and docs/22-profile-picture-plan.md.
   image_picker: ^1.2.0
@@ -92,7 +92,7 @@ dependencies:
   # Flutter 3.47+ moved the Material and Cupertino libraries out of the SDK
   # into these packages (LIF-192); every former package:flutter/material.dart
   # import now points at material_ui.
-  material_ui: ^1.2.0
+  material_ui: ^1.12.0
   cupertino_ui: ^1.0.2
 dev_dependencies:
   flutter_test:
