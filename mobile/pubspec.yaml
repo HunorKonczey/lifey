@@ -12,7 +12,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.3.2
-  go_router: ^18.1.4
+  go_router: ^18.2.1
   dio: ^5.5.0
   intl: ^0.20.2
   flutter_secure_storage: ^11.2.0
@@ -22,14 +22,14 @@ dependencies:
   # The native SQLite comes from sqlite3 3.x's build hooks (a transitive
   # dependency of drift); sqlite3_flutter_libs is end-of-life and was removed
   # in LIF-185.
-  drift: ^2.20.0
-  path_provider: ^2.1.0
+  drift: ^2.36.0
+  path_provider: ^2.1.7
   path: ^1.9.0
-  uuid: ^4.4.0
+  uuid: ^4.7.0
   # Drives the SyncEngine: fires on connectivity restore so queued writes go
   # out without the user needing to pull-to-refresh.
   connectivity_plus: ^7.1.1
-  mobile_scanner: ^7.2.0
+  mobile_scanner: ^7.5.1
   # Apple Health / HealthKit integration (iOS only — see lib/core/health/ and
   # docs/16-apple-health-integration-plan.md). All reads go through HealthService,
   # which no-ops on non-iOS. 14.x since LIF-190 (needs compileSdk 37); 13.x had
@@ -38,9 +38,9 @@ dependencies:
   # Step-goal notification (iOS foreground/resume only — see lib/core/notifications/).
   # Re-added in the daily-steps feature after being removed with the old background
   # HKObserverQuery machinery in Prompt 1.6.
-  flutter_local_notifications: ^23.0.4
+  flutter_local_notifications: ^23.2.0
   google_sign_in: ^7.2.0
-  flutter_svg: ^2.3.0
+  flutter_svg: ^2.6.0
   # Profile picture upload (Settings) — camera + gallery pick, see
   # lib/features/settings/data/avatar_repository.dart and docs/22-profile-picture-plan.md.
   image_picker: ^1.2.0
@@ -54,8 +54,8 @@ dependencies:
   # Android push notifications (docs/30-push-notifications-plan.md, M1b) — iOS
   # registers through the native `lifey/push` platform channel instead (M1)
   # and never touches Firebase; these two are Android-only in practice.
-  firebase_core: ^5.2.0
-  firebase_messaging: ^17.1.0
+  firebase_core: ^5.3.0
+  firebase_messaging: ^17.2.0
   # Morning weigh-in reminder scheduling (docs/30-push-notifications-plan.md,
   # M4). `timezone` is already a transitive dependency of
   # flutter_local_notifications (its zonedSchedule takes a TZDateTime) — added
@@ -71,14 +71,14 @@ dependencies:
   # (weaker "always" vs. "while in use" permission-state and background
   # config handling). No `permission_handler` alongside it — geolocator's own
   # permission API is enough.
-  geolocator: ^14.1.2
+  geolocator: ^14.2.0
   # StoreKit 2 (iOS) / Play Billing (Android) purchases for mobile Pro
   # (docs/landing_page/67-mobile-free-pro-plan.md §4, `64` §6.1) — the
   # Flutter team's own plugin, one API over both stores. Prices are read
   # from the platform `ProductDetails` at purchase time, never hardcoded
   # (63 D-M1: only IAP is allowed on mobile; the trainer side never touches
   # a store).
-  in_app_purchase: ^3.3.0
+  in_app_purchase: ^3.3.2
   # Opens the paywall's legal links (ÁSZF/Adatkezelés) in the system browser,
   # never an in-app webview (docs/landing_page/69-mobile-paywall-design-plan.md
   # §12.7) — no webview to maintain, no back-navigation edge cases.
@@ -87,13 +87,13 @@ dependencies:
   # (docs/landing_page/67-mobile-free-pro-plan.md §5, 63 D-M7). Google's own
   # plugin — it also ships the UMP SDK used for GDPR/TCF (EU) and ATT (iOS)
   # consent, so this one dependency covers both.
-  google_mobile_ads: ^9.1.0
+  google_mobile_ads: ^9.3.0
 
   # Flutter 3.47+ moved the Material and Cupertino libraries out of the SDK
   # into these packages (LIF-192); every former package:flutter/material.dart
   # import now points at material_ui.
-  material_ui: ^1.2.0
-  cupertino_ui: ^1.0.2
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 dev_dependencies:
   flutter_test:
     sdk: flutter
